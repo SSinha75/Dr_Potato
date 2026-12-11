@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Potato - Potato Leaf Disease Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=wiki2" />
+</head>
+<body>
+  <header class="wiki-header">
+    <a href="#overview" class="wiki-brand">
+      <span class="wiki-brand-title">Dr. Potato</span>
+      <span class="wiki-brand-sub">AI-Powered Potato Leaf Disease Detection</span>
+    </a>
+    <nav class="wiki-header-links" aria-label="Top navigation">
+      <a href="#detect-section">Detect Disease</a>
+      <a href="#guide-section">Disease Guide</a>
+      <a href="#history-modal" id="openHistoryNav">Results History</a>
+      <a href="#about-section">About</a>
+    </nav>
+  </header>
+
+  <div class="wiki-layout">
+    <!-- Left Table of Contents -->
+    <aside class="wiki-toc" aria-label="Contents">
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#overview" class="active">1. Overview</a></li>
+        <li><a href="#detect-section">2. Disease Detection</a></li>
+        <li><a href="#guide-section">3. Disease Reference Guide</a></li>
+        <li><a href="#about-section">4. Technical Architecture</a></li>
+      </ul>
+
+      <div class="toc-steps">
+        <div class="toc-heading">Workflow</div>
+        <ol>
+          <li>Upload potato leaf image</li>
+          <li>Preprocess to 224&times;224 RGB</li>
+          <li>Run EfficientNetB0 inference</li>
+          <li>Review class probabilities</li>
+        </ol>
+      </div>
+    </aside>
+
+    <!-- Main Encyclopedia-Style Content -->
+    <main class="wiki-article">
+      <section id="overview">
+        <h1 class="article-title">Dr. Potato</h1>
+        <div class="article-tagline">B.Tech AI &amp; ML Minor Project &mdash; Deep Learning Diagnostic Tool</div>
+
+        <div class="intro-grid">
+          <div class="intro-text">
+            <p>
+              <strong>Dr. Potato</strong> is a web-based diagnostic system for classifying potato (<em>Solanum tuberosum</em>) leaf conditions using a trained <strong>EfficientNetB0</strong> transfer-learning model. It evaluates uploaded leaf photographs across three classes: <strong>Early Blight</strong>, <strong>Late Blight</strong>, and <strong>Healthy</strong>.
+            </p>
+            <p>
+              Uploaded images are resized to 224&times;224 RGB in <code>float32</code> format (pixel range 0&ndash;255) and passed directly to the model's built-in EfficientNetB0 preprocessing layer.
+            </p>
+          </div>
+
+          <aside class="infobox" aria-label="Model summary">
+            <div class="infobox-title">Model Specifications</div>
+            <table>
+              <tr><th>Architecture</th><td>EfficientNetB0</td></tr>
+              <tr><th>Framework</th><td>TensorFlow / Keras</td></tr>
+              <tr><th>Input Tensor</th><td>224 &times; 224 RGB (0&ndash;255)</td></tr>
+              <tr><th>Classes (3)</th><td>Early Blight, Late Blight, Healthy</td></tr>
+              <tr><th>Validation Acc.</th><td><strong>98.84%</strong></td></tr>
+              <tr><th>Training Acc.</th><td>99.36%</td></tr>
+            </table>
+            <div class="infobox-note">
+              Note: Validation and training accuracy are not independent test accuracy figures.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 2: Detection Workspace -->
+      <section id="detect-section">
+        <h2 class="section-heading">Disease Detection</h2>
+
+        <div class="workspace-grid">
+          <!-- Upload Panel -->
+          <div class="wiki-box">
+            <div class="wiki-box-title">1. Input Leaf Image</div>
+
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload potato leaf image">
+              <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+              <div class="dropzone-title">Drag and drop a potato leaf image here</div>
+              <div class="dropzone-sub">or click to browse files</div>
+              <div class="dropzone-meta">Supported formats: JPG, JPEG, PNG (Max 10 MB)</div>
+            </div>
+
+            <div class="preview-header">
+              <span class="preview-label">Selected Image Preview</span>
+              <button type="button" class="btn-link" id="resetBtn" hidden>Reset</button>
+            </div>
+
+            <div class="preview-box" id="previewBox">
+              <span class="preview-empty" id="previewEmpty">No image selected.</span>
+              <div class="preview-selected" id="previewSelected" hidden>
+                <div class="preview-img-frame">
+                  <img id="previewImg" src="" alt="Selected potato leaf preview" />
+                </div>
+                <div class="preview-file-info">
+                  <span id="previewFileName"></span>
+                  <span id="previewFileSize"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="error-banner" id="errorBanner" role="alert" hidden></div>
+
+            <button type="button" class="btn-primary" id="predictBtn" disabled>
+              <span id="predictBtnText">Predict Disease</span>
+              <span class="spinner" id="predictSpinner" hidden></span>
+            </button>
+          </div>
+
+          <!-- Prediction Result Panel -->
+          <div class="wiki-box">
+            <div class="wiki-box-title">2. Prediction Output</div>
+
+            <div class="loading-panel" id="loadingPanel" hidden>
+              {% if loading_gif %}
+              <img class="loading-gif" id="loadingGifEl" src="{{ loading_gif }}" alt="Analyzing leaf" />
+              {% else %}
+              <div class="loading-ring" aria-hidden="true"></div>
+              {% endif %}
+              <div class="loading-title">Analyzing leaf image...</div>
+              <div class="loading-sub">Running EfficientNetB0 forward pass</div>
+            </div>
+
+            <div id="resultContent">
+              <div class="result-highlight">
+                <div class="result-thumb-wrap">
+                  <img id="resultThumb" src="" alt="Analyzed leaf" hidden />
+                  <div class="result-thumb-placeholder" id="resultThumbPlaceholder">
+                    No leaf analyzed yet
+                  </div>
+                </div>
+
+                <div class="result-summary">
+                  <div class="result-kicker">Predicted Class</div>
+                  <div class="result-disease-name" id="predictedClass">Ready to Analyze</div>
+                  <div class="result-kicker">Confidence</div>
+                  <div class="result-confidence" id="confidenceScore">--</div>
+                  <div class="confidence-track">
+                    <div class="confidence-fill" id="confidenceBar" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <table class="scores-table" aria-label="Class probabilities">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Probability Distribution</th>
+                    <th style="text-align:right;">Score</th>
+                  </tr>
+                </thead>
+                <tbody id="scoresList">
+                  <tr>
+                    <td>Early Blight</td>
+                    <td><div class="score-bar-track"><div class="score-bar-fill" style="width: 0%;"></div></div></td>
+                    <td class="score-val-cell">--</td>
+                  </tr>
+                  <tr>
+                    <td>Late Blight</td>
+                    <td><div class="score-bar-track"><div class="score-bar-fill" style="width: 0%;"></div></div></td>
+                    <td class="score-val-cell">--</td>
+                  </tr>
+                  <tr>
+                    <td>Healthy</td>
+                    <td><div class="score-bar-track"><div class="score-bar-fill" style="width: 0%;"></div></div></td>
+                    <td class="score-val-cell">--</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="result-info-grid">
+                <div class="sub-box">
+                  <h3>About This Condition</h3>
+                  <p id="aboutDiseaseText">Upload an image and click Predict Disease to view diagnostic details.</p>
+                  <button type="button" class="btn-link" id="viewDetailsBtn" disabled>Read full symptoms &rarr;</button>
+                </div>
+                <div class="sub-box">
+                  <h3>Recommended Management</h3>
+                  <p id="recommendedActionText">Recommended agricultural actions will appear here after prediction.</p>
+                  <button type="button" class="btn-link" id="viewTreatmentBtn" disabled>Read treatment guide &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Disease Reference Guide -->
+      <section id="guide-section">
+        <h2 class="section-heading">Disease Reference Guide</h2>
+
+        <table class="wiki-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Condition</th>
+              <th style="width: 38%;">Visual Characteristics</th>
+              <th style="width: 32%;">Primary Management</th>
+              <th style="width: 12%;">Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Early Blight</strong></td>
+              <td>Dark brown spots with target-like concentric rings, typically starting on older lower leaves.</td>
+              <td>Remove infected leaves, avoid overhead watering, and apply protectant fungicides.</td>
+              <td><button type="button" class="btn-link guide-learn-btn" data-disease="Early Blight">Details</button></td>
+            </tr>
+            <tr>
+              <td><strong>Late Blight</strong></td>
+              <td>Irregular water-soaked lesions and white fungal growth on leaf undersides in cool, humid weather.</td>
+              <td>Isolate and remove infected foliage immediately; apply targeted systemic fungicides.</td>
+              <td><button type="button" class="btn-link guide-learn-btn" data-disease="Late Blight">Details</button></td>
+            </tr>
+            <tr>
+              <td><strong>Healthy Leaf</strong></td>
+              <td>Uniform green coloration with intact margins and no lesions, spots, or mold.</td>
+              <td>Maintain balanced irrigation, crop spacing, and routine field scouting.</td>
+              <td><button type="button" class="btn-link guide-learn-btn" data-disease="Healthy">Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 4: Technical Architecture -->
+      <section id="about-section">
+        <h2 class="section-heading">Technical Architecture</h2>
+        <p>
+          The application is built with <strong>Python</strong> and <strong>Flask</strong> on the backend, serving a <strong>TensorFlow/Keras</strong> EfficientNetB0 model (<code>models/potato_model.keras</code>). Image preprocessing uses <strong>Pillow</strong> and <strong>NumPy</strong>, and the frontend uses plain HTML, CSS, and Vanilla JavaScript with no external frameworks or databases.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="wiki-footer">
+    <span>Dr. Potato &mdash; B.Tech AI &amp; ML Minor Project by <strong>Saumya</strong></span>
+    <span>Powered by EfficientNetB0, TensorFlow/Keras, and Flask</span>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Details</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    window.DISEASE_INFO = {{ disease_info | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=wiki2"></script>
+</body>
+</html>
+

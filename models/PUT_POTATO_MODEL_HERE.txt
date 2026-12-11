@@ -1,0 +1,1 @@
+Place your existing potato_model.keras file in this folder.

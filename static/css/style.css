@@ -1,0 +1,783 @@
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --bg-page: #ffffff;
+  --bg-subtle: #f8f9fa;
+  --bg-hover: #eaecf0;
+  --border-main: #c8ccd1;
+  --border-light: #eaecf0;
+  --border-strong: #a2a9b1;
+  --text-main: #202122;
+  --text-muted: #54595d;
+  --link-blue: #3366cc;
+  --link-blue-hover: #2a4b8d;
+  --bar-fill: #3366cc;
+  --danger-bg: #fee7e6;
+  --danger-border: #d33;
+  --danger-text: #b32424;
+  --font-serif: "Linux Libertine", "Georgia", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Top Wikipedia-style Header */
+.wiki-header {
+  border-bottom: 1px solid var(--border-main);
+  background: var(--bg-page);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wiki-brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.wiki-brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.wiki-brand-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.wiki-header-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.85rem;
+}
+
+.wiki-header-links a {
+  color: var(--link-blue);
+  text-decoration: none;
+}
+
+.wiki-header-links a:hover {
+  text-decoration: underline;
+}
+
+/* Main Page Grid (Left TOC + Center Article) */
+.wiki-layout {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  padding: 20px 24px 40px;
+}
+
+/* Left Table of Contents Sidebar */
+.wiki-toc {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  font-size: 0.85rem;
+  border-right: 1px solid var(--border-light);
+  padding-right: 16px;
+}
+
+.toc-heading {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--text-main);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toc-list a {
+  color: var(--link-blue);
+  text-decoration: none;
+  display: block;
+  padding: 3px 0;
+}
+
+.toc-list a:hover,
+.toc-list a.active {
+  text-decoration: underline;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.toc-steps {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.toc-steps ol {
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Article Content */
+.wiki-article {
+  min-width: 0;
+}
+
+.article-title {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.article-tagline {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-main);
+  padding-bottom: 3px;
+  margin: 12px 0 10px;
+}
+
+/* Intro Row with Wikipedia Infobox */
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 4px;
+}
+
+.intro-text p {
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.infobox {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  width: 100%;
+}
+
+.infobox-title {
+  background: #eaecf0;
+  text-align: center;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border-main);
+  font-size: 0.84rem;
+}
+
+.infobox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.infobox th,
+.infobox td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.infobox th {
+  width: 44%;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.infobox td {
+  color: var(--text-main);
+}
+
+.infobox-note {
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: #f8f9fa;
+}
+
+/* Detection Workspace */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.wiki-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-main);
+  padding: 16px;
+  min-width: 0;
+}
+
+.wiki-box-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Dropzone */
+.dropzone {
+  background: var(--bg-subtle);
+  border: 1.5px dashed var(--border-strong);
+  padding: 26px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.drag-over {
+  background: var(--bg-hover);
+  border-color: var(--link-blue);
+}
+
+.dropzone-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.dropzone-sub {
+  font-size: 0.84rem;
+  color: var(--link-blue);
+  margin-bottom: 8px;
+}
+
+.dropzone-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Preview */
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+}
+
+.preview-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--link-blue);
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.btn-link:disabled {
+  color: var(--border-strong);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.preview-box {
+  border: 1px solid var(--border-main);
+  background: var(--bg-subtle);
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.preview-empty {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.preview-selected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.preview-img-frame {
+  width: 100%;
+  max-height: 190px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.preview-img-frame img {
+  max-width: 100%;
+  max-height: 176px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.preview-file-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  gap: 8px;
+}
+
+#previewFileName {
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.error-banner {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+}
+
+/* Primary Wikipedia-style Button */
+.btn-primary {
+  width: 100%;
+  background: var(--link-blue);
+  color: #ffffff;
+  border: 1px solid var(--link-blue);
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--link-blue-hover);
+  border-color: var(--link-blue-hover);
+}
+
+.btn-primary:disabled {
+  background: #c8ccd1;
+  border-color: #c8ccd1;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Loading State Panel */
+.loading-panel {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  min-height: 240px;
+}
+
+.loading-gif {
+  max-width: 180px;
+  max-height: 150px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.loading-ring {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border-main);
+  border-top-color: var(--link-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-title {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.loading-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Result Summary */
+.result-highlight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.result-thumb-wrap {
+  width: 112px;
+  height: 112px;
+  border: 1px solid var(--border-main);
+  background: #ffffff;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.result-thumb-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.result-thumb-placeholder {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 6px;
+}
+
+.result-summary {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-kicker {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.result-disease-name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-main);
+  margin: 2px 0 8px;
+  line-height: 1.2;
+}
+
+.result-confidence {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.confidence-track {
+  width: 100%;
+  height: 7px;
+  background: #eaecf0;
+  border: 1px solid var(--border-main);
+}
+
+.confidence-fill {
+  height: 100%;
+  background: var(--bar-fill);
+  transition: width 0.35s ease;
+}
+
+/* Reaction GIF Frame */
+.reaction-section {
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.reaction-header {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.reaction-media-frame {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reaction-media-frame img {
+  max-width: 100%;
+  max-height: 190px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Class Scores Table */
+.scores-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-main);
+}
+
+.scores-table th,
+.scores-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--border-light);
+  text-align: left;
+}
+
+.scores-table th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.score-bar-track {
+  width: 100%;
+  height: 7px;
+  background: #eaecf0;
+}
+
+.score-bar-fill {
+  height: 100%;
+  background: var(--bar-fill);
+  transition: width 0.35s ease;
+}
+
+.score-val-cell {
+  text-align: right;
+  font-weight: 600;
+  width: 64px;
+}
+
+/* Info Sub-grid */
+.result-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sub-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sub-box h3 {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sub-box p {
+  font-size: 0.8rem;
+  color: var(--text-main);
+}
+
+/* Disease Guide Reference Table */
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-strong);
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+.wiki-table th,
+.wiki-table td {
+  border: 1px solid var(--border-main);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.wiki-table th {
+  background: #eaecf0;
+  font-weight: 700;
+}
+
+.wiki-table tr:nth-child(even) td {
+  background: var(--bg-subtle);
+}
+
+/* Footer */
+.wiki-footer {
+  max-width: 1260px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border-main);
+  padding: 16px 24px 28px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 33, 34, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-card {
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  max-width: 560px;
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-main);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.modal-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.modal-body h4 {
+  font-size: 0.9rem;
+  margin: 12px 0 6px;
+}
+
+.modal-body ul {
+  padding-left: 20px;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .wiki-layout {
+    grid-template-columns: 1fr;
+  }
+  .wiki-toc {
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  .intro-grid,
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .result-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .result-highlight {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
